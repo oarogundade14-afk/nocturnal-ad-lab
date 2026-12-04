@@ -208,17 +208,9 @@ Real problems hit during this build, and how each was diagnosed.
 
 - A domain controller depends on correct DNS and hostname resolution before provisioning.
 - Ubuntu splits Samba's Active Directory support across several packages, so installing `samba` alone isn't enough.
-- Most failures here were typos or missing packages, and the error message pointed to the cause once I read it closely.
+- Most failures I experienced  were typos or missing packages, and the error message pointed to the cause once I read it closely.
 - Snapshots make it cheap to roll back a failed provisioning attempt.
-- Reading exact error text (`NXDOMAIN`, `LOGON_FAILURE`, `not found`) narrows a problem quickly.
-- Common help desk tasks (password resets, disabling accounts, group changes, offboarding) map directly to a few directory commands.
-
-## Next steps
-
-- Join a second VM (an Ubuntu client) to the `CORP.LOCAL` domain over an internal network.
-- Create file shares with per-group permissions.
-- Add a backup and restore test with `samba-tool domain backup`.
-- Script user creation from a CSV file to onboard many employees at once.
+- Reading specific error texts (`NXDOMAIN`, `LOGON_FAILURE`, `not found`) narrows a problem quickly.
 
 ## Notes
 
