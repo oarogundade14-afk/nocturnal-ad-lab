@@ -2,11 +2,11 @@
 
 A small Active Directory domain for a fictional company, **Nocturnal**, built on a Linux VM with Samba 4. No paid software or cloud account needed. It runs on an Apple Silicon Mac, where Windows Server's x86 evaluation ISO can't run.
 
-The lab covers two things: building a domain controller from scratch, and handling the kind of account tickets a help desk technician sees every day.
+The lab covers two things: building a domain controller from complete scratch, and handling the kind of account tickets a help desk technician sees every single day.
 
 ## Scenario
 
-Nocturnal is a small apparel startup. Its employees are organized into groups that need separate access to their own resources:
+Nocturnal is a small startup. Its employees are organized into departments that need separate access to their own resources:
 
 | Group        | Members                         |
 |--------------|---------------------------------|
@@ -14,7 +14,7 @@ Nocturnal is a small apparel startup. Its employees are organized into groups th
 | Art          | jalen, Kendall                  |
 | MentalHealth | alex                            |
 
-The goal was to stand up a domain controller, create the company's users and groups, confirm that authentication works, and work through common help desk tickets.
+The goal was to stand up a domain controller, create the company's users and groups, confirm that authentication works, and work through common help desk incident tickets.
 
 ## Environment
 
