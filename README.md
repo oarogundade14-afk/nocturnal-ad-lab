@@ -102,7 +102,7 @@ klist
 
 The share list shows `sysvol` and `netlogon`, which confirms the domain is serving requests.
 
-> Screenshot: `screenshots/01-smbclient-shares.png`
+> Screenshot: ``
 
 ### 8. Create groups and users
 
