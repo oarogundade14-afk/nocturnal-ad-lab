@@ -148,16 +148,16 @@ sudo samba-tool user show harold | grep userAccountControl
 ![Harold account disabled and re-enabled](screenshots/ticket2-disable-enable.png)
 
 ### Ticket 3: Employee transfer
-**Request:** Alex is moving from the Art team to Finance.
+**Request:** Alex is moving from the MentalHealth department to Finance.
 **Action:** Removed him from Art and added him to Finance.
 **Command:**
 ```bash
-sudo samba-tool group listmembers Art
-sudo samba-tool group removemembers Art jalen
-sudo samba-tool group addmembers Finance jalen
+sudo samba-tool group listmembers MentalHealth
+sudo samba-tool group removemembers MentalHealth alex
+sudo samba-tool group addmembers Finance alex
 sudo samba-tool group listmembers Finance
 ```
-**Result:** Jalen no longer appears in Art and now appears in Finance.
+**Result:** Alex will no longer appear in the MentalHealth department and now appears in the Finance department.
 ![Alex transferred to Finance](screenshots/ticket3-transfer.png)
 
 
