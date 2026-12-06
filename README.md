@@ -183,10 +183,10 @@ sudo samba-tool user list
 | Test | Expected result | Result |
 |------|-----------------|--------|
 | `smbclient -L localhost -U administrator` | Lists `sysvol`, `netlogon` | Pass |
-| `host -t SRV _ldap._tcp.corp.local` | Returns `dc1.corp.local` | _fill in_ |
-| `kinit administrator@CORP.LOCAL` | Ticket issued | _fill in_ |
+| `host -t SRV _ldap._tcp.corp.local` | Returns `dc1.corp.local` | Pass|
+| `kinit administrator@CORP.LOCAL` | Ticket issued | Pass |
 | `samba-tool user list` | Shows the created users | Pass |
-| `smbclient -L localhost -U harold` | Authenticates as a domain user | _fill in_ |
+| `smbclient -L localhost -U harold` | Authenticates as a domain user | Pass |
 
 ## Troubleshooting log
 
