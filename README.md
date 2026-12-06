@@ -142,11 +142,11 @@ sudo samba-tool user enable harold
 sudo samba-tool user show harold | grep userAccountControl
 ```
 **Result:** The `userAccountControl` value changed between the disabled and enabled states, confirming the account was locked and then restored.
-**Screenshot:** `screenshot<img width="1680" height="1050" alt="ticket 2, disabled and renable harold account incase of compomised" src="https://github.com/user-attachments/assets/d4bece99-abe6-4411-80df-1eb1ddfbe122" />
-s/ticket2-disable-enable.png`
+**Screenshot:** You can see me enable and disable Harold  
+![Harold account disabled and re-enabled](screenshots/ticket2-disable-enable.png)
 
 ### Ticket 3: Employee transfer
-**Request:** jalen is moving from the Art team to Finance.
+**Request:** Jalen is moving from the Art team to Finance.
 **Action:** Removed him from Art and added him to Finance.
 **Command:**
 ```bash
