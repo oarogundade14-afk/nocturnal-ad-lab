@@ -1,12 +1,12 @@
 # Nocturnal: Active Directory Home Lab (Samba AD on Ubuntu ARM64)
 
-A small Active Directory domain for a fictional company, **Nocturnal**, built on a Linux VM with Samba 4. No paid software or cloud account needed. It runs on an Apple Silicon Mac, where Windows Server's x86 evaluation ISO can't run.
+A small Active Directory domain for a fictional company, **Nocturnal**, built on a Linux VM with Samba 4. No paid software or cloud account was needed. It runs on an Apple Silicon Mac, where Windows Server's x86 evaluation ISO can't run.
 
-The lab covers two things: building a domain controller from complete scratch, and handling the kind of account tickets a help desk technician sees every single day.
+This home lab covers two things: building a domain controller from complete scratch, and handling the kind of account tickets a help desk technician sees on a daily basis.
 
 ## Scenario
 
-Nocturnal is a small startup. Its employees are organized into departments that need separate access to their own resources:
+Nocturnal is a small startup company. Its employees are organized into departments that need separate access to their own resources:
 
 | Group        | Members                         |
 |--------------|---------------------------------|
@@ -14,13 +14,13 @@ Nocturnal is a small startup. Its employees are organized into departments that 
 | Art          | Jalen, Kendall                  |
 | MentalHealth | Alex (Switched in the Screenshots|
 
-The goal was to stand up a domain controller, create the company's users and groups, confirm that authentication works, and work through common help desk incident tickets.
+The goal was to stand up a domain controller, create the company's users, groups, passwords, confirm that authentication works, and work through typical help desk incident tickets.
 
 ## Environment
 
 | Item | Value |
 |------|-------|
-| Host | MacBook (Apple Silicon) |
+| Host | MacBook (Apple Silicon ) |
 | Hypervisor | Oracle VirtualBox |
 | Guest OS | Ubuntu Server 26.04 LTS (arm64) |
 | VM resources | 4 GB RAM, 2 CPUs, 25 GB disk |
@@ -29,10 +29,6 @@ The goal was to stand up a domain controller, create the company's users and gro
 | Realm / NetBIOS | `CORP.LOCAL` / `CORP` |
 | Software | Samba 4.23 as an Active Directory domain controller |
 | DNS | Samba internal DNS (`SAMBA_INTERNAL`) |
-
-## Why Samba instead of Windows Server?
-
-VirtualBox on Apple Silicon can only run ARM64 guests, and Microsoft's free Windows Server evaluation ISO is x86. Samba 4 provides the same core Active Directory pieces (LDAP directory, Kerberos authentication, DNS, and group-based access), so the concepts carry over to a Windows environment.
 
 ## Build steps
 
@@ -69,7 +65,7 @@ sudo systemctl unmask samba-ad-dc
 sudo mv /etc/samba/smb.conf /etc/samba/smb.conf.orig
 ```
 
-`systemd-resolved` is disabled because Samba's DNS server needs port 53.
+`systemd-resolved` is disabled because Samba's DNS server will need port 53.
 
 ### 5. Provision the domain
 
@@ -100,43 +96,39 @@ kinit administrator@CORP.LOCAL
 klist
 ```
 
-The share list shows `sysvol` and `netlogon`, which confirms the domain is serving requests.
-
-> Screenshot: ``
-
 ### 8. Create groups and users
 
 ```bash
 sudo samba-tool group add Finance
 sudo samba-tool group add Art
 sudo samba-tool group add MentalHealth
-sudo samba-tool user create harold
-sudo samba-tool user create jalen
-sudo samba-tool user create Kendall
-sudo samba-tool user create alex
+sudo samba-tool user create harold LabPass2026
+sudo samba-tool user create jalen LabPass2026
+sudo samba-tool user create Kendall LabPass2026
+sudo samba-tool user create alex LabPass2026
 sudo samba-tool group addmembers Finance harold
 sudo samba-tool group addmembers Art jalen,Kendall
 sudo samba-tool group addmembers MentalHealth alex
 sudo samba-tool user list
 sudo samba-tool group listmembers Finance
+sudo samba-tool group listmembers Art
+sudo samba-tool group listmembers MentalHealth
 ```
-
-> Screenshot: `screenshots/02-users-and-groups.png`
 
 ## Help desk scenarios
 
-Each ticket below was worked through on the domain controller with `samba-tool`.
+Each ticket below was worked through on the domain controller with `samba-tool` command.
 
 ### Ticket 1: Forgotten password
 **Request:** Kendall can't log in and needs her password reset.
 **Action:** Set a temporary password and required a change at next login.
 **Command:**
 ```bash
-sudo samba-tool user setpassword Kendall --newpassword='<temporary-password>' --must-change-at-next-login
+sudo samba-tool user setpassword Kendall --newpassword='Temp2026Pass' --must-change-at-next-login
 sudo samba-tool user show Kendall
 ```
-**Result:** The account shows a password-last-set value of 0, so Kendall must choose a new password at her next login.
-**Screenshot:** `screenshots/ticket1-password-reset.png`
+**Result:** The account shows a password-last-set value of 0, so Kendall must choose a new password at his next login. Look inside (ticke1-password-reset.png) ![Kendall password reset](screenshots/ticket1-password-reset.png)
+
 
 ### Ticket 2: Suspected compromised account
 **Request:** Security reports unusual activity on harold's account.
