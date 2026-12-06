@@ -148,7 +148,7 @@ sudo samba-tool user show harold | grep userAccountControl
 ![Harold account disabled and re-enabled](screenshots/ticket2-disable-enable.png)
 
 ### Ticket 3: Employee transfer
-**Request:** Jalen is moving from the Art team to Finance.
+**Request:** Alex is moving from the Art team to Finance.
 **Action:** Removed him from Art and added him to Finance.
 **Command:**
 ```bash
@@ -157,8 +157,9 @@ sudo samba-tool group removemembers Art jalen
 sudo samba-tool group addmembers Finance jalen
 sudo samba-tool group listmembers Finance
 ```
-**Result:** jalen no longer appears in Art and now appears in Finance.
-**Screenshot:** `screenshots/ticket3-transfer.png`
+**Result:** Jalen no longer appears in Art and now appears in Finance.
+![Alex transferred to Finance](screenshots/ticket3-transfer.png)
+
 
 ### Ticket 4: Offboarding
 **Request:** A temporary employee has left and their access must be removed.
@@ -189,9 +190,9 @@ Real problems hit during this build, and how each was diagnosed.
 
 | Problem | Symptom | Cause | Fix |
 |---------|---------|-------|-----|
-| VM wouldn't start | `VBOX_E_PLATFORM_ARCH_NOT_SUPPORTED` (x86 not supported on ARM) | VM was created as x86 on an Apple Silicon Mac | Deleted it and recreated as ARM64 with the arm64 Ubuntu ISO |
+| VM wouldn't start | `VBOX_E_PLATFORM_ARCH_NOT_SUPPORTED` (x86 not supported on ARM) | VM was created as x86 on an Apple Silicon Mac | Deleted it and recreated as ARM64 with the arm64 Ubuntu ISO rather than an ARCH |
 | Provision command printed usage text | `Usage: samba-tool domain provision [options]` | A stray space after `--` and a misspelled option (`--server-roles`) | Retyped the command as one line with correct option names |
-| Provision crashed on schema file | `File ... AD_DS_Attributes_Windows_Server_v1903.ldif not found. Please install samba-ad-provision package` | Ubuntu ships the schema files in a separate package | `sudo apt install samba-ad-provision` |
+| Provision crashed on schema file | `File ... AD_DS_Attributes_Windows_Server_v1903.ldif not found. Please install samba-ad-provision package` | Ubuntu ships the schema files in a different package | `sudo apt install samba-ad-provision` |
 | Provision crashed on database | `Module [samba_secrets] not found - do you need to set LDB_MODULES_PATH?` | Missing `samba-dsdb-modules` | Installed `samba-dsdb-modules` and `samba-ad-dc`, confirmed with `find /usr/lib -name 'samba_secrets*'`, cleaned up partial database files, and re-ran provisioning |
 | `samba-ad-dc.service does not exist` | `systemctl enable` failed | Service comes from the `samba-ad-dc` package | Installed the package |
 | `NT_STATUS_LOGON_FAILURE` | Login failed repeatedly | Username typed as `adminstrator` (missing "i"), not a wrong password | Retyped `administrator` |
