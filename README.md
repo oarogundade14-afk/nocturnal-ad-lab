@@ -10,9 +10,9 @@ Nocturnal is a small startup. Its employees are organized into departments that 
 
 | Group        | Members                         |
 |--------------|---------------------------------|
-| Finance      | harold                          |
-| Art          | jalen, Kendall                  |
-| MentalHealth | alex                            |
+| Finance      | Harold                          |
+| Art          | Jalen, Kendall                  |
+| MentalHealth | Alex (Switched in the Screenshots|
 
 The goal was to stand up a domain controller, create the company's users and groups, confirm that authentication works, and work through common help desk incident tickets.
 
