@@ -127,7 +127,8 @@ Each ticket below was worked through on the domain controller with `samba-tool` 
 sudo samba-tool user setpassword Kendall --newpassword='Temp2026Pass' --must-change-at-next-login
 sudo samba-tool user show Kendall
 ```
-**Result:** The account shows a password-last-set value of 0, so Kendall must choose a new password at his next login. Look inside (ticke1-password-reset.png) ![Kendall password reset](screenshots/ticket1-password-reset.png)
+**Result:** The account shows a password-last-set (pwdLastSet) value of 0, so Kendall must choose a new password at his next login. You can see it in this screenshot at the bottom line
+![Kendall password reset](screenshots/ticket1-password-reset.png)
 
 
 ### Ticket 2: Suspected compromised account
