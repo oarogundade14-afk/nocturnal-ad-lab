@@ -142,7 +142,9 @@ sudo samba-tool user enable harold
 sudo samba-tool user show harold | grep userAccountControl
 ```
 **Result:** The `userAccountControl` value changed between the disabled and enabled states, confirming the account was locked and then restored.
-**Screenshot:** You can see me enable and disable Harold  
+
+**Screenshot:** You can see me enable and disable Harold account 
+
 ![Harold account disabled and re-enabled](screenshots/ticket2-disable-enable.png)
 
 ### Ticket 3: Employee transfer
