@@ -172,7 +172,7 @@ sudo samba-tool user delete tempworker
 sudo samba-tool user list
 ```
 **Result:** `tempworker` appeared in the user list after creation and was absent after deletion.
-**Screenshot:** `screenshots/ticket4-offboarding.png`
+![Tempworker created and deleted](screenshots/ticket4-offboarding.png)
 
 ## Verification checklist
 
