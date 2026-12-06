@@ -121,7 +121,9 @@ Each ticket below was worked through on the domain controller with `samba-tool` 
 
 ### Ticket 1: Forgotten password
 **Request:** Kendall can't log in and needs her password reset.
+
 **Action:** Set a temporary password and required a change at next login.
+
 **Command:**
 ```bash
 sudo samba-tool user setpassword Kendall --newpassword='Temp2026Pass' --must-change-at-next-login
@@ -133,7 +135,9 @@ sudo samba-tool user show Kendall
 
 ### Ticket 2: Suspected compromised account
 **Request:** Security reports unusual activity on harold's account.
+
 **Action:** Disabled the account, checked its status, then re-enabled it after the review.
+
 **Command:**
 ```bash
 sudo samba-tool user disable harold
@@ -149,7 +153,9 @@ sudo samba-tool user show harold | grep userAccountControl
 
 ### Ticket 3: Employee transfer
 **Request:** Alex is moving from the MentalHealth department to Finance.
+
 **Action:** Removed him from Art and added him to Finance.
+
 **Command:**
 ```bash
 sudo samba-tool group listmembers MentalHealth
@@ -163,7 +169,9 @@ sudo samba-tool group listmembers Finance
 
 ### Ticket 4: Offboarding
 **Request:** A temporary employee has left and their access must be removed.
+
 **Action:** Created a test account, then deleted it and confirmed it was gone.
+
 **Command:**
 ```bash
 sudo samba-tool user create tempworker
@@ -186,7 +194,7 @@ sudo samba-tool user list
 
 ## Troubleshooting log
 
-Real problems hit during this build, and how each was diagnosed.
+Real problems hit during this build, and how each was diagnosed and properly fixed.
 
 | Problem | Symptom | Cause | Fix |
 |---------|---------|-------|-----|
