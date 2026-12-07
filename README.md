@@ -4,7 +4,7 @@ A small Active Directory domain for a fictional company, **Nocturnal**, built on
 
 This home lab covers two things: building a domain controller from complete scratch, and handling the kind of account tickets a help desk technician sees on a daily basis.
 
-> **Note:** I used Claude (AI) as a study and troubleshooting aid while building this lab, mainly to explain Active Directory and Samba concepts, help me read certain error messages, and grammar-check my README. I ran every command, hit and fixed every error, and tested the results on my own VM.
+> **Note:** I used Claude (AI) as a study and troubleshooting aid while building this lab, mainly to explain Active Directory and Samba concepts, help me read certain error messages, and organize my README from the original Google Doc I made. I ran every command, hit and fixed every error, and tested the results on my own VM.
 
 ## Scenario
 
