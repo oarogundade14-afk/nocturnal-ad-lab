@@ -134,7 +134,7 @@ sudo samba-tool user show Kendall
 
 
 ### Ticket 2: Suspected compromised account
-**Request:** Security reports unusual activity on harold's account.
+** Ticket Request:** Security reports unusual activity on harold's account.
 
 **Action:** Disabled the account, checked its status, then re-enabled it after the review.
 
@@ -152,7 +152,7 @@ sudo samba-tool user show harold | grep userAccountControl
 ![Harold account disabled and re-enabled](screenshots/ticket2-disable-enable.png)
 
 ### Ticket 3: Employee transfer
-**Request:** Alex is moving from the MentalHealth department to Finance.
+**Ticket Request:** Alex is moving from the MentalHealth department to Finance.
 
 **Action:** Removed him from Art and added him to Finance.
 
@@ -168,7 +168,7 @@ sudo samba-tool group listmembers Finance
 
 
 ### Ticket 4: Offboarding
-**Request:** A temporary employee has left and their access must be removed.
+** Ticket Request:** A temporary employee has left and their access must be removed.
 
 **Action:** Created a test account, then deleted it and confirmed it was gone.
 
