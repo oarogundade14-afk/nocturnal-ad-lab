@@ -120,7 +120,7 @@ sudo samba-tool group listmembers MentalHealth
 Each ticket below was worked through on the domain controller with `samba-tool` command.
 
 ### Ticket 1: Forgotten password
-**Request:** Kendall can't log in and needs her password reset.
+**Ticket Request:** Kendall can't log in and needs her password reset.
 
 **Action:** Set a temporary password and required a change at next login.
 
@@ -134,7 +134,7 @@ sudo samba-tool user show Kendall
 
 
 ### Ticket 2: Suspected compromised account
-** Ticket Request:** Security reports unusual activity on harold's account.
+**Ticket Request:** Security reports unusual activity on harold's account.
 
 **Action:** Disabled the account, checked its status, then re-enabled it after the review.
 
@@ -168,7 +168,7 @@ sudo samba-tool group listmembers Finance
 
 
 ### Ticket 4: Offboarding
-** Ticket Request:** A temporary employee has left and their access must be removed.
+**Ticket Request:** A temporary employee has left, and their access must be removed.
 
 **Action:** Created a test account, then deleted it and confirmed it was gone.
 
@@ -212,10 +212,9 @@ Real problems hit during this build, and how each was diagnosed and properly fix
 ## What I learned
 
 - A domain controller depends on correct DNS and hostname resolution before provisioning.
-- Ubuntu splits Samba's Active Directory support across several packages, so installing `samba` alone isn't enough.
 - Most failures I experienced  were typos or missing packages, and the error message pointed to the cause once I read it closely.
-- Snapshots make it cheap to roll back a failed provisioning attempt.
-- Reading specific error texts (`NXDOMAIN`, `LOGON_FAILURE`, `not found`) narrows a problem quickly.
+- Utilize Snapshots
+- Reading specific error texts (`NXDOMAIN`, `LOGON_FAILURE`, `not found`) narrows a problem really quickly.
 
 ## Notes
 
